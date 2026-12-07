@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('admin')}"></div>
+<div th:replace="~{fragments/layout :: sidebar('admin')}"></div>
+
+<main class="main">
+    <div th:replace="~{fragments/layout :: topbar('Admin', 'Approve new staff and manage who has access')}"></div>
+
+    <section class="stat-row">
+        <div class="stat rise" style="animation-delay:.1s">
+            <i class="bi bi-people"></i>
+            <div><div class="num" th:attr="data-count=${totalUsers}">0</div><div class="lbl">Accounts</div></div>
+        </div>
+        <div class="stat rise" th:classappend="${pendingCount > 0} ? 'warn'" style="animation-delay:.18s">
+            <i class="bi bi-hourglass-split"></i>
+            <div><div class="num" th:attr="data-count=${pendingCount}">0</div><div class="lbl">Waiting for approval</div></div>
+        </div>
+        <div class="stat rise" style="animation-delay:.26s">
+            <i class="bi bi-shield-check"></i>
+            <div><div class="num" th:attr="data-count=${adminCount}">0</div><div class="lbl">Admins</div></div>
+        </div>
+    </section>
+
+    <div class="panel rise" style="animation-delay:.34s">
+        <div class="panel-title">Accounts</div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Registered</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="u, st : ${accounts}">
+                    <td>
+                        <div class="person">
+                            <span class="avatar" th:classappend="'av-' + ${u.id % 5}" th:text="${u.initials}">AK</span>
+                            <div><strong th:text="${u.fullName}">Name</strong><small th:text="${u.email}">email</small></div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge-status" th:classappend="${u.role.name() == 'ADMIN'} ? 'admin' : 'active'"
+                              th:text="${u.role.name() == 'ADMIN'} ? 'Admin' : 'Staff'">Staff</span>
+                    </td>
+                    <td>
+                        <span class="badge-status" th:classappend="${u.approved} ? 'active' : 'inactive'"
+                              th:text="${u.approved} ? 'Approved' : 'Pending'">Pending</span>
+                    </td>
+                    <td th:text="${#temporals.format(u.createdAt, 'dd MMM yyyy')}">date</td>
+                    <td>
+                        <span th:if="${u.email == currentEmail}" class="text-secondary d-block text-end">You</span>
+                        <div class="row-actions" th:unless="${u.email == currentEmail}">
+                            <form th:unless="${u.approved}" th:action="@{/admin/users/{id}/approve(id=${u.id})}" method="post">
+                                <button type="submit" class="btn" title="Approve" aria-label="Approve"><i class="bi bi-check2-circle"></i></button>
+                            </form>
+                            <form th:if="${u.approved}" th:action="@{/admin/users/{id}/disable(id=${u.id})}" method="post">
+                                <button type="submit" class="btn" title="Disable" aria-label="Disable"><i class="bi bi-slash-circle"></i></button>
+                            </form>
+                            <form th:action="@{/admin/users/{id}/role(id=${u.id})}" method="post">
+                                <input type="hidden" name="role" th:value="${u.role.name() == 'ADMIN'} ? 'STAFF' : 'ADMIN'">
+                                <button type="submit" class="btn" th:title="${u.role.name() == 'ADMIN'} ? 'Make staff' : 'Make admin'"
+                                        th:aria-label="${u.role.name() == 'ADMIN'} ? 'Make staff' : 'Make admin'"><i class="bi bi-shield-check"></i></button>
+                            </form>
+                            <button type="button" class="btn danger" title="Delete" aria-label="Delete"
+                                    data-bs-toggle="modal" data-bs-target="#deleteModal"
+                                    th:data-name="${u.fullName}" th:data-action="@{/admin/users/{id}/delete(id=${u.id})}"><i class="bi bi-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Delete account</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">Delete the account for <strong id="deleteName"></strong>? They will be signed out and can no longer log in.</div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-ink" data-bs-dismiss="modal">Keep account</button>
+                <form method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button type="submit" class="btn btn-danger">Delete account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: toasts}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

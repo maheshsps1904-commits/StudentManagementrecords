@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('admin')}"></div>
+<div th:replace="~{fragments/layout :: sidebar('dashboard')}"></div>
+
+<main class="main">
+    <div th:replace="~{fragments/layout :: topbar('Dashboard', 'Where enrolment stands today')}"></div>
+
+    <section class="hero rise" style="animation-delay:.1s">
+        <div>
+            <h2>Welcome back</h2>
+            <p>Add new admissions, update records and keep every department's headcount accurate.</p>
+            <a th:href="@{/students/new}" class="btn btn-signal mt-3"><i class="bi bi-person-plus me-1"></i> Add student</a>
+        </div>
+        <div class="hero-total">
+            <div class="num" th:attr="data-count=${total}">0</div>
+            <div class="lbl">Students enrolled</div>
+        </div>
+    </section>
+
+    <section class="stat-row">
+        <div class="stat rise" style="animation-delay:.2s">
+            <i class="bi bi-person-check"></i>
+            <div><div class="num" th:attr="data-count=${active}">0</div><div class="lbl">Active students</div></div>
+        </div>
+        <div class="stat rise" style="animation-delay:.28s">
+            <i class="bi bi-person-dash"></i>
+            <div><div class="num" th:attr="data-count=${inactive}">0</div><div class="lbl">Inactive students</div></div>
+        </div>
+        <div class="stat rise" style="animation-delay:.36s">
+            <i class="bi bi-building"></i>
+            <div><div class="num" th:attr="data-count=${departmentCount}">0</div><div class="lbl">Departments</div></div>
+        </div>
+    </section>
+
+    <div class="row g-3">
+        <div class="col-lg-5">
+            <div class="panel h-100 rise" style="animation-delay:.4s">
+                <div class="panel-title">Students per Course</div>
+                <div th:if="${#lists.isEmpty(labels)}" class="empty">
+                    <i class="bi bi-building-add"></i>
+                    <p class="mb-0">No departments yet. <a th:href="@{/departments}">Add one</a> to get started.</p>
+                </div>
+                <div th:each="label, st : ${labels}" class="bar-row">
+                    <span class="code" th:text="${label}">IT</span>
+                    <div class="bar-track">
+                        <div class="bar-fill"
+                             th:style="'--w:' + ${percents[st.index]} + '%; transition-delay:' + ${st.index * 120} + 'ms'"></div>
+                    </div>
+                    <span class="val" th:text="${counts[st.index]}">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="panel h-100 rise" style="animation-delay:.48s">
+                <div class="d-flex align-items-center mb-2">
+                    <div class="panel-title mb-0">Latest admissions</div>
+                    <a th:href="@{/students}" class="ms-auto">View all students</a>
+                </div>
+                <div th:if="${#lists.isEmpty(recent)}" class="empty">
+                    <i class="bi bi-people"></i>
+                    <p class="mb-0">No students yet. <a th:href="@{/students/new}">Add the first one.</a></p>
+                </div>
+                <div class="table-wrap" th:unless="${#lists.isEmpty(recent)}">
+                    <table class="data-table">
+                        <thead><tr><th>Student</th><th>Department</th><th>Year</th></tr></thead>
+                        <tbody>
+                        <tr th:each="s : ${recent}">
+                            <td>
+                                <div class="person">
+                                    <img th:if="${s.photo != null}" class="avatar" th:src="@{/uploads/students/{f}(f=${s.photo})}" alt="">
+                            <span th:unless="${s.photo != null}" class="avatar" th:classappend="'av-' + ${s.id % 5}" th:text="${s.initials}">AK</span>
+                                    <div>
+                                        <a th:href="@{/students/{id}(id=${s.id})}" th:text="${s.fullName}">Name</a>
+                                        <small th:text="${s.rollNumber}">Roll</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td th:text="${s.department.code}">IT</td>
+                            <td th:text="'Year ' + ${s.yearOfStudy}">Year 1</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: toasts}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

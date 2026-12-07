@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('home')}"></div>
+
+<!-- Carousel sits directly below the navigation bar -->
+<section id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel"
+         data-bs-interval="5500" aria-label="Campus highlights">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+    </div>
+
+    <div class="carousel-inner">
+        <div class="carousel-item active slide slide-1">
+            <div class="container slide-content"><div>
+                <span class="slide-tag">Admissions open</span>
+                <h2>Start your Career at <span th:text="${site.name}">our iLife academy</span></h2>
+                <p>Easy way to register in a few simple steps.</p>
+                <a th:href="@{/admission}" class="btn btn-signal btn-lg">Apply for admission</a>
+            </div></div>
+        </div>
+        <div class="carousel-item slide slide-2">
+            <div class="container slide-content"><div>
+                <span class="slide-tag">About Course</span>
+                <h2>We provide 100% practical, hands-on training with real-time projects</h2>
+                <p>We focus on hands-on training to ensure students gain industry-ready skills.</p>
+                <a th:href="@{/course}" class="btn btn-signal btn-lg">View courses</a>
+            </div></div>
+        </div>
+        <div class="carousel-item slide slide-3">
+            <div class="container slide-content"><div>
+                <span class="slide-tag">Courses</span>
+                <h2>Learn in labs built for practice</h2>
+                <p th:text="${departmentCount} + ' Departments, each with its own faculty, labs and student community.'">Departments</p>
+                <a th:href="@{/departments}" class="btn btn-signal btn-lg">Browse course</a>
+            </div></div>
+        </div>
+        <div class="carousel-item slide slide-4">
+            <div class="container slide-content"><div>
+                <span class="slide-tag">Visit us</span>
+                <h2>100% placement</h2>
+                <p>Ilife Academy provide a 100% job oriented course training with real time projects. Best lab facilities & web design course classes</p>
+                <a th:href="@{/contact}" class="btn btn-signal btn-lg">Contact us</a>
+            </div></div>
+        </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous slide</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next slide</span>
+    </button>
+</section>
+
+<main class="site-main">
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">What would you like to do?</h2>
+            <p class="section-lead">The most common tasks for students, parents and staff.</p>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <a th:href="@{/admission}" class="link-card">
+                        <i class="bi bi-journal-check main-ic"></i>
+                        <h3>Apply for admission</h3>
+                        <p>See the process, eligibility and the documents to bring.</p>
+                        <span class="go">Start application</span>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a th:href="@{/course}" class="link-card">
+                        <i class="bi bi-card-checklist main-ic"></i>
+                        <h3>Check upcoming courses & batch details</h3>
+                        <p>Upcoming courses & starting date for new batch details.</p>
+                        <span class="go">View schedule</span>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a th:href="@{/students}" class="link-card">
+                        <i class="bi bi-people main-ic"></i>
+                        <h3>Manage student records</h3>
+                        <p>Search, add and update student details.</p>
+                        <span class="go">Open staff portal</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container pb-2">
+        <div class="numbers">
+            <div><div class="num" th:attr="data-count=${studentCount}">0</div><div class="lbl">Students enrolled</div></div>
+            <div><div class="num" th:attr="data-count=${departmentCount}">0</div><div class="lbl">Departments</div></div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

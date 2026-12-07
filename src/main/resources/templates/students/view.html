@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${student.fullName})}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('admin')}"></div>
+<div th:replace="~{fragments/layout :: sidebar('students')}"></div>
+
+<main class="main">
+    <div th:replace="~{fragments/layout :: topbar('Student profile', ${student.rollNumber})}"></div>
+
+    <div class="panel rise" style="animation-delay:.1s">
+        <div class="profile-head">
+            <img th:if="${student.photo != null}" class="avatar" th:src="@{/uploads/students/{f}(f=${student.photo})}" alt="">
+            <span th:unless="${student.photo != null}" class="avatar" th:classappend="'av-' + ${student.id % 5}" th:text="${student.initials}">AK</span>
+            <div>
+                <h2 th:text="${student.fullName}">Name</h2>
+                <div class="text-secondary" th:text="${student.department.name} + ' · Year ' + ${student.yearOfStudy}">Dept</div>
+                <span class="badge-status mt-2 d-inline-block" th:classappend="${student.status == 'ACTIVE'} ? 'active' : 'inactive'"
+                      th:text="${student.status == 'ACTIVE'} ? 'Active' : 'Inactive'">Active</span>
+            </div>
+            <div class="ms-auto d-flex gap-2">
+                <a th:href="@{/students/{id}/edit(id=${student.id})}" class="btn btn-signal"><i class="bi bi-pencil me-1"></i> Edit</a>
+                <a th:href="@{/students}" class="btn btn-outline-ink">Back to students</a>
+            </div>
+        </div>
+
+        <dl class="detail-grid mb-0">
+            <div><dt>Roll number</dt><dd th:text="${student.rollNumber}"></dd></div>
+            <div><dt>Date of birth</dt><dd th:text="${#temporals.format(student.dateOfBirth, 'dd MMM yyyy')}"></dd></div>
+            <div><dt>Gender</dt><dd th:text="${student.gender}"></dd></div>
+            <div><dt>Father's name</dt><dd th:text="${student.fatherName}"></dd></div>
+            <div><dt>Email</dt><dd th:text="${student.email}"></dd></div>
+            <div><dt>Phone</dt><dd th:text="${student.phone}"></dd></div>
+            <div><dt>Enrolled on</dt><dd th:text="${#temporals.format(student.enrolledOn, 'dd MMM yyyy')}"></dd></div>
+            <div><dt>Address</dt><dd th:text="${student.address != null and !student.address.isBlank()} ? ${student.address} : 'Not provided'"></dd></div>
+        </dl>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: toasts}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

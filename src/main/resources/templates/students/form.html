@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${student.id == null ? 'Add student' : 'Edit student'})}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('admin')}"></div>
+<div th:replace="~{fragments/layout :: sidebar('students')}"></div>
+
+<main class="main">
+    <div th:replace="~{fragments/layout :: topbar(${student.id == null ? 'Add student' : 'Edit student'}, 'Fields marked * are required')}"></div>
+
+    <form th:object="${student}"
+          th:action="${student.id == null} ? @{/students} : @{/students/{id}(id=${student.id})}"
+          method="post" enctype="multipart/form-data" class="panel rise" style="animation-delay:.1s" novalidate>
+
+        <input type="hidden" th:field="*{enrolledOn}">
+
+        <div class="form-section">Student photo</div>
+        <div class="d-flex align-items-center gap-3 mb-2">
+            <img id="photoPreview" class="avatar" alt="Photo preview"
+                 style="width:84px;height:84px"
+                 th:src="${student.photo != null} ? @{/uploads/students/{f}(f=${student.photo})} : @{/images/logo.svg}">
+            <div class="flex-grow-1">
+                <input type="file" id="photoFile" name="photoFile" class="form-control"
+                       accept="image/png,image/jpeg,image/webp"
+                       th:classappend="${#fields.hasErrors('photo')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{photo}"></div>
+                <small class="text-secondary">JPG, PNG or WEBP, up to 2 MB.</small>
+            </div>
+        </div>
+
+        <div class="form-section">Personal details</div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="firstName">First name *</label>
+                <input type="text" id="firstName" th:field="*{firstName}" class="form-control"
+                       th:classappend="${#fields.hasErrors('firstName')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{firstName}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="lastName">Last name *</label>
+                <input type="text" id="lastName" th:field="*{lastName}" class="form-control"
+                       th:classappend="${#fields.hasErrors('lastName')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{lastName}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="dateOfBirth">Date of birth *</label>
+                <input type="date" id="dateOfBirth" th:field="*{dateOfBirth}" class="form-control"
+                       th:classappend="${#fields.hasErrors('dateOfBirth')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{dateOfBirth}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="gender">Gender *</label>
+                <select id="gender" th:field="*{gender}" class="form-select"
+                        th:classappend="${#fields.hasErrors('gender')} ? 'is-invalid'">
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{gender}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="fatherName">Father's name *</label>
+                <input type="text" id="fatherName" th:field="*{fatherName}" class="form-control"
+                       th:classappend="${#fields.hasErrors('fatherName')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{fatherName}"></div>
+            </div>
+        </div>
+
+        <div class="form-section">Contact</div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="email">Email *</label>
+                <input type="email" id="email" th:field="*{email}" class="form-control"
+                       th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{email}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="phone">Phone *</label>
+                <input type="tel" id="phone" th:field="*{phone}" class="form-control" maxlength="10"
+                       th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{phone}"></div>
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="address">Address</label>
+                <textarea id="address" th:field="*{address}" rows="2" class="form-control"
+                          th:classappend="${#fields.hasErrors('address')} ? 'is-invalid'"></textarea>
+                <div class="invalid-feedback" th:errors="*{address}"></div>
+            </div>
+        </div>
+
+        <div class="form-section">Academics</div>
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label" for="rollNumber">Roll number *</label>
+                <input type="text" id="rollNumber" th:field="*{rollNumber}" class="form-control"
+                       th:classappend="${#fields.hasErrors('rollNumber')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{rollNumber}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="department">Department *</label>
+                <select id="department" th:field="*{department.id}" class="form-select"
+                        th:classappend="${#fields.hasErrors('department.id')} ? 'is-invalid'">
+                    <option value="">Select department</option>
+                    <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{department.id}"></div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="yearOfStudy">Year *</label>
+                <select id="yearOfStudy" th:field="*{yearOfStudy}" class="form-select"
+                        th:classappend="${#fields.hasErrors('yearOfStudy')} ? 'is-invalid'">
+                    <option value="">Select</option>
+                    <option th:each="y : ${#numbers.sequence(1, 4)}" th:value="${y}" th:text="'Year ' + ${y}"></option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{yearOfStudy}"></div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="status">Status</label>
+                <select id="status" th:field="*{status}" class="form-select">
+                    <option value="ACTIVE">Active</option>
+                    <option value="INACTIVE">Inactive</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-signal">
+                <i class="bi bi-check2-circle me-1"></i>
+                <span th:text="${student.id == null} ? 'Add student' : 'Save changes'">Save</span>
+            </button>
+            <a th:href="@{/students}" class="btn btn-outline-ink">Cancel</a>
+        </div>
+    </form>
+</main>
+
+<div th:replace="~{fragments/layout :: toasts}"></div>
+<script>
+    document.getElementById('photoFile').addEventListener('change', function () {
+        const f = this.files[0];
+        if (f) document.getElementById('photoPreview').src = URL.createObjectURL(f);
+    });
+</script>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

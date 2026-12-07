@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contact us')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('contact')}"></div>
+
+<header class="page-banner">
+    <div class="container">
+        <h1>Contact us</h1>
+        <p>Send us a message, or call or visit the office.</p>
+    </div>
+</header>
+
+<main class="site-main section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="panel h-100">
+                    <div class="contact-item"><i class="bi bi-geo-alt"></i><div><strong>Address</strong><span th:text="${site.address}">Address</span></div></div>
+                    <div class="contact-item"><i class="bi bi-telephone"></i><div><strong>Phone</strong><a th:href="'tel:' + ${#strings.replace(site.phone, ' ', '')}" th:text="${site.phone}">Phone</a></div></div>
+                    <div class="contact-item"><i class="bi bi-envelope"></i><div><strong>Email</strong><a th:href="'mailto:' + ${site.email}" th:text="${site.email}">Email</a></div></div>
+                    <div class="contact-item mb-0"><i class="bi bi-clock"></i><div><strong>Office hours</strong><span th:text="${site.hours}">Hours</span></div></div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <form class="panel" th:object="${contactForm}" th:action="@{/contact}" method="post" novalidate>
+                    <h2 class="panel-title">Send a message</h2>
+
+                    <!-- spam trap: real visitors never see or fill this -->
+                    <div class="visually-hidden" aria-hidden="true">
+                        <label for="website">Leave this field empty</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="name">Your name *</label>
+                            <input type="text" id="name" th:field="*{name}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{name}"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="email">Your email *</label>
+                            <input type="email" id="email" th:field="*{email}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{email}"></div>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label" for="phone">Phone (optional)</label>
+                            <input type="tel" id="phone" th:field="*{phone}" class="form-control" maxlength="10"
+                                   th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{phone}"></div>
+                        </div>
+                        <div class="col-md-7">
+                            <label class="form-label" for="subject">Subject *</label>
+                            <input type="text" id="subject" th:field="*{subject}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('subject')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{subject}"></div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="message">Message *</label>
+                            <textarea id="message" th:field="*{message}" rows="5" class="form-control"
+                                      th:classappend="${#fields.hasErrors('message')} ? 'is-invalid'"></textarea>
+                            <div class="invalid-feedback" th:errors="*{message}"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-signal btn-lg mt-3"><i class="bi bi-send me-1"></i> Send message</button>
+                </form>
+            </div>
+
+            <div class="col-12">
+                <iframe class="map-frame" title="Map showing the college location" loading="lazy"
+                        th:src="'https://www.google.com/maps?q=' + ${#uris.escapeQueryParam(site.mapQuery)} + '&output=embed'"></iframe>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: toasts}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

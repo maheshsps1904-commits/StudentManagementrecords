@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admission')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('admission')}"></div>
+
+<header class="page-banner">
+    <div class="container">
+        <h1>Admission</h1>
+        <p>Four steps from enquiry to your roll number.</p>
+    </div>
+</header>
+
+<main class="site-main section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <h2 class="section-title mb-4">How to apply</h2>
+                <ol class="steps">
+                    <li><h3>Enquire</h3><p>Send an enquiry from the Contact us page, or visit the admission office with your details.</p></li>
+                    <li><h3>Submit documents</h3><p>Bring the originals and one set of copies to the admission office.</p></li>
+                    <li><h3>Verification</h3><p>Our staff check your documents and confirm your course.</p></li>
+                    <li><h3>Pay fees and get your roll number</h3><p>Once the fee is paid, your roll number is issued and your record becomes active.</p></li>
+                </ol>
+                <a th:href="@{/contact}" class="btn btn-signal btn-lg mt-2"><i class="bi bi-send me-1"></i> Send an admission enquiry</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="panel mb-3">
+                    <h3 class="panel-title">Eligibility</h3>
+                    <ul class="check-list mb-0">
+                        <li>Higher secondary (12th) pass with the subjects your department requires</li>
+                        <li>Minimum marks as set by the department</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h3 class="panel-title">Documents to bring</h3>
+                    <ul class="check-list mb-0">
+                        <li>10th and 12th mark sheets</li>
+                        <li>Date of birth proof</li>
+                        <li>Two passport-size photographs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

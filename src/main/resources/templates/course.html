@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('course')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('course')}"></div>
+
+<header class="page-banner">
+    <div class="container">
+        <h1>Upcoming Courses</h1>
+        <p>Upcoming batch and course details with start date and time`.</p>
+    </div>
+</header>
+
+<main class="site-main section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <h2 class="section-title">Upcoming Batches on this Month</h2>
+                <p class="section-lead mb-3">You can view and select your preferable timing</p>
+                <div class="panel p-0">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>Course Start Date</th><th>Courses</th><th>Department</th><th>Available time</th></tr></thead>
+                            <tbody>
+                            <tr><td>10 Dec 2026</td><td>Data Science (Python)</td><td>IT</td><td>11:00 AM</td></tr>
+                            <tr><td>12 Dec 2026</td><td>Full Stack Development(Java)</td><td>IT</td><td>10:00 AM</td></tr>
+                            <tr><td>14 Dec 2026</td><td>Full Stack Development (Python)</td><td>IT</td><td>2:00 PM</td></tr>
+                            <tr><td>16 Dec 2026</td><td>Video Editing</td><td>Editor</td><td>4:00 PM</td></tr>
+                            <tr><td>18 Dec 2026</td><td>Graphic Designer</td><td>Editor</td><td>2:00 PM</td></tr>
+                            <tr><td>20 Dec 2026</td><td>Data Science (Python)</td><td>IT</td><td>3:00 PM</td></tr>
+                            <tr><td>22 Dec 2026</td><td>Tally</td><td>Accounts</td><td>4:00 PM</td></tr>
+                            <tr><td>24 Dec 2026</td><td>AGENTIC AI</td><td>IT</td><td>6:00 PM</td></tr>
+                            <tr><td>26 Dec 2026</td><td>Data Analytics</td><td>IT</td><td>4:00 PM</td></tr>
+                            <tr><td>28 Dec 2026</td><td>Graphic Designer</td><td>Editor</td><td>2:00 PM</td></tr>
+                            <tr><td>30 Dec 2026</td><td>Full Stack Development (Python)</td><td>IT</td><td>2:00 PM</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <h2 class="section-title">About us</h2>
+                <div class="panel">
+                    <div class="notice"><strong>100% Practical Training</strong><br><small>We provide 100% practical training with real-time project experience.</small></div>
+                    <div class="notice"><strong>Well Experienced Staff</strong><br><small>Our training is completely practical, with live projects and real-time examples.</small></div>
+                    <div class="notice mb-0"><strong>100% Placement Support</strong><br><small>We offer 100% hands-on training to help students become job-ready professionals.</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
