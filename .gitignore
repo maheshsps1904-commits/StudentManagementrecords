@@ -1,0 +1,18 @@
+# Build output
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Secrets
+src/main/resources/application-local.properties
+
+# Student photos (personal data)
+uploads/students/*
+!uploads/students/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
